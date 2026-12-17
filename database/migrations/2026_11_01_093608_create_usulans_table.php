@@ -1,0 +1,34 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('usulans', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete(); // Warga pengusul
+            $table->string('judul_usulan');
+            $table->string('kategori'); // Contoh: Infrastruktur, Lingkungan, Sosial, Teknologi
+            $table->text('deskripsi');
+            $table->string('lokasi_proyek');
+            $table->string('lampiran_berkas')->nullable(); // Foto atau proposal pendukung
+            $table->enum('status', ['Diajukan', 'Ditinjau', 'Disetujui', 'Ditolak'])->default('Diajukan');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('usulans');
+    }
+};
